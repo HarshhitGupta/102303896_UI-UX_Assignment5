@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Assignment 5 Solutions</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background: #fefefe;
+    color: #004080;
+  }
+  h2 {
+    color: #004080;
+    border-bottom: 2px solid #59c7ff;
+    padding-bottom: 0.25rem;
+
+  }
+
+  h1{
+
+    text-align: center;
+  }
+  pre {
+    background: #f3f3f3;
+    padding: 2rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    white-space: pre-wrap; 
+    word-wrap: break-word;
+  }
+  label {
+    display: block;
+    margin-top: 1rem;
+  }
+  input {
+    padding: 0.3rem;
+    width: 100%;
+    max-width: 300px;
+    margin-top: 0.3rem;
+    font-size: 1rem;
+  }
+  button {
+    margin-top: 1rem;
+    background: #4476ef;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  button:hover {
+
+    background: #5f84dc;
+    
+  }
+  #error {
+    color: red;
+    margin-top: 0.5rem;
+  }
+  #output {
+    margin-top: 1rem;
+    white-space: pre-wrap;
+    font-family: Consolas, monospace;
+  }
+</style>
+</head>
+<body>
+
+<h1>Assignment 5</h1>
+
+<section>
+  <h4>Q1 Write a JavaScript program to take two numbers as input from user and display their sum,
+difference, product, and quotient.</h4>
+  <button onclick="mathOperations()">Enter Numbers to see the sum,
+difference, product, and quotient. </button>
+  <pre id="mathResults"></pre>
+  <pre id="calculations">
+    <b>Code for Maths Operations:</b>
+    <p>Maths Operations
+
+        function mathOperations() {
+          let num1 = parseFloat(prompt("Enter first number:"));
+          let num2 = parseFloat(prompt("Enter second number:"));
+
+          if (isNaN(num1) || isNaN(num2)) {
+            alert("Please enter valid numbers.");
+            return;
+          }
+
+          let sum = num1 + num2;
+          let difference = num1 - num2;
+          let product = num1 * num2;
+          let quotient = num2 !== 0 ? (num1 / num2) : "undefined (division by zero)";
+
+          document.getElementById('mathResults').textContent =
+          `Sum: ${sum}\nDifference: ${difference}\nProduct: ${product}\nQuotient: ${quotient}`;
+
+          document.getElementById('mathResults').style.display = 'block';
+          document.getElementById('calculations').style.display = 'block';
+
+          console.log("Sum: " + sum);
+          console.log("Difference: " + difference);
+          console.log("Product: " + product);
+          console.log("Quotient: " + quotient);
+      }
+    </p>
+
+  </pre>
+</section>
+<br>
+<section>
+  <h4>Q2. Write a JavaScript program to create an array of 5 numbers and:
+    <ol type="numbers">
+      <li>
+               Find the largest and smallest number.</li>
+      <li>      Sort the array in ascending and descending order.</li>
+    </ol>
+  </h4>
+  <button onclick="arrayOperations()">Click to see the Array Operations performed</button>
+  <pre id="arrayResult"></pre>
+  <pre id="arrayCode">
+      <b>Code for Array Operations:</b>
+          
+        function arrayOperations() {
+        // Take 5 numbers from the user
+          let numbers = [];
+          for (let i = 0; i < 5; i++) {
+              let num = parseFloat(prompt("Enter number " + (i + 1) + ":"));
+              numbers.push(num);
+          }
+
+          console.log("Original Array:", numbers);
+
+          // 1. Find largest and smallest number manually
+          let largest = numbers[0];
+          let smallest = numbers[0];
+
+          for (let i = 1; i < numbers.length; i++) {
+              if (numbers[i] > largest) {
+                  largest = numbers[i];
+              }
+              if (numbers[i] < smallest) {
+                  smallest = numbers[i];
+              }
+          }
+
+          console.log("Largest Number:", largest);
+          console.log("Smallest Number:", smallest);
+
+          // 2. Sort array in ascending order (Bubble Sort)
+          let ascending = [...numbers];
+          for (let i = 0; i < ascending.length - 1; i++) {
+              for (let j = 0; j < ascending.length - 1 - i; j++) {
+                  if (ascending[j] > ascending[j + 1]) {
+                      let temp = ascending[j];
+                      ascending[j] = ascending[j + 1];
+                      ascending[j + 1] = temp;
+                  }
+              }
+          }
+          console.log("Ascending Order:", ascending);
+
+          // 3. Sort array in descending order (Bubble Sort)
+          let descending = [...numbers];
+          for (let i = 0; i < descending.length - 1; i++) {
+              for (let j = 0; j < descending.length - 1 - i; j++) {
+                  if (descending[j] < descending[j + 1]) {
+                      let temp = descending[j];
+                      descending[j] = descending[j + 1];
+                      descending[j + 1] = temp;
+                  }
+              }
+          }
+          console.log("Descending Order:", descending);
+
+
+          document.getElementById('arrayResult').textContent =
+          `original Array: ${numbers}\nLargest Number: ${largest}\nSmallest Number: ${smallest}\nAscending Order: ${ascending}\nDescending Order: ${descending} `;
+
+          document.getElementById('arrayResult').style.display = 'block';
+          document.getElementById('arrayCode').style.display = 'block';
+         
+        }
+    
+  </pre>
+</section>
+<br>
+<section>
+  <h4>Q3 Create a simple form with fields for name, email, and age. Write JavaScript to validate
+      that:
+      <ol type="numbers">
+        <li>The name field is not empty.</li>
+        <li>  The email is in the correct format.</li>
+        <li>The age is a number between 18 and 100.</li>
+      </ol>
+    </h4>
+    
+    <form id="validateForm">
+      <label>
+        Name:
+        <input type="text" id="name" />
+      </label>
+      <label>
+        Email:
+        <input type="email" id="email" />
+      </label>
+      <label>
+        Age:
+        <input type="number" id="age" />
+      </label>
+      <button type="submit">Validate</button>
+      <div id="error"></div>
+    </form>
+    <pre id="formValidationCode">
+      
+      <b>code for form validation</b>
+      <p>
+        
+        document.getElementById('validateForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          let errorDiv = document.getElementById('error');
+          errorDiv.textContent = '';
+
+          const name = document.getElementById('name').value.trim();
+          if (!name) {
+            errorDiv.textContent = 'Name must not be empty.';
+            return;
+          }
+
+          const email = document.getElementById('email').value.trim();
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailPattern.test(email)) {
+            errorDiv.textContent = 'Invalid email format.';
+            return;
+          }
+
+          const age = parseInt(document.getElementById('age').value, 10);
+          if (isNaN(age) || age < 18 || age > 100) {
+            errorDiv.textContent = 'Age must be a number between 18 and 100.';
+            return;
+          }
+
+          alert('Validation successful!');
+          document.getElementById('formValidationCode').style.display="block"
+          console.log("Name: ",name);
+          console.log("Email: ",email);
+          console.log("Age: ",age);
+          this.reset();
+        });
+
+
+
+      </p>
+
+
+    </pre>
+</section>
+<br>
+<section>
+  <h4>Q4 Write a JavaScript program to create an object representing a student (with properties like
+      name, age, grades) and perform the following operations:
+    <ol type="numbers">
+     <li> Add a new property class.</li>
+      <li>Update the student's grade.</li>
+      <li>Display all the student’s information.</li>
+    </ol>
+  </h4>
+  <button onclick="studentOperations()">Show Student Info</button>
+  <pre id="studentResult"></pre>
+  <pre id="studentCode">
+    
+    <b>Code for Student Object</b>
+
+      function studentOperations() {
+        let student = {
+          name: "Harshhit Gupta",
+          age: 19,
+          grades: [93, 97, 95]
+        };
+
+        // Add class property
+        student.class = "12th Grade";
+
+        // Update grades
+        student.grades = [95, 98, 100];
+
+        document.getElementById('studentResult').textContent = JSON.stringify(student, null, 2);
+        document.getElementById('studentResult').style.display='block';
+        document.getElementById('studentCode').style.display='block';
+        console.log(JSON.stringify(student, null, 2));
+      }
+
+
+  </pre>
+</section>
+
+<section>
+  <h4>Q5 Create a function that takes an array of numbers and uses the array's built-in methods (like
+      map(), reduce(), and filter()) to:
+      <ol type="numbers">
+        <li>Remove all odd numbers.</li>
+        <li>Multiply the remaining numbers by 2.</li>
+        <li>Find the sum of the resulting numbers.</li>
+      </ol>
+    </h4>
+  <button onclick="arrayProcessingOperations()">Process Array</button>
+  <pre id="showArrayResult"></pre>
+  <pre id="showArrayCode">
+    
+    <b>code for above Array Operations</b>
+
+    function arrayProcessingOperations() {
+      const arr = [1, 2, 3, 4, 5, 6];
+      const filtered = arr.filter(n => n % 2 === 0); // remove odd
+      const doubled = filtered.map(n => n * 2);
+      const sum = doubled.reduce((acc, val) => acc + val, 0);
+
+
+
+      document.getElementById('showArrayResult').textContent =
+        `Original array: [${arr}]\n` +
+        `Filtered (even)-removing all odds: [${filtered}]\n` +
+        `Doubled-multiplying remaining by 2: [${doubled}]\n` +
+        `Sum of doubled: ${sum}`;
+
+      document.getElementById('showArrayResult').style.display="block"
+      document.getElementById('showArrayCode').style.display="block"
+
+      console.log("Original array: ", arr);
+      console.log("filtered(even)-removing all odds: ", filtered);
+      console.log("Doubled-multiplying remaining by 2: ", doubled);
+      console.log("Sum of doubled: ", sum);
+
+    }
+
+  </pre>
+</section>
+
+<script>
+
+<!-- the result and code is hidden on page load and shall be displayed when clicked on the button -->
+window.onload = function() {
+// Hide the result div on page load
+
+let elementsToHide = ['mathResults','calculations', 'arrayResult', 'arrayCode','studentResult','studentCode','formValidationCode','showArrayResult','showArrayCode'];
+
+    // Use forEach to loop through IDs
+    elementsToHide.forEach(function(id) {
+      let el = document.getElementById(id);
+      if (el) {
+        el.style.display = "none";
+      }
+    });
+
+
+}
+
+// i. Maths Operations
+
+function mathOperations() {
+  let num1 = parseFloat(prompt("Enter first number:"));
+  let num2 = parseFloat(prompt("Enter second number:"));
+
+  if (isNaN(num1) || isNaN(num2)) {
+    alert("Please enter valid numbers.");
+    return;
+  }
+
+  let sum = num1 + num2;
+  let difference = num1 - num2;
+  let product = num1 * num2;
+  let quotient = num2 !== 0 ? (num1 / num2) : "undefined (division by zero)";
+
+  document.getElementById('mathResults').textContent =
+  `Sum: ${sum}\nDifference: ${difference}\nProduct: ${product}\nQuotient: ${quotient}`;
+
+  document.getElementById('mathResults').style.display = 'block';
+  document.getElementById('calculations').style.display = 'block';
+
+  console.log("Sum: " + sum);
+  console.log("Difference: " + difference);
+  console.log("Product: " + product);
+  console.log("Quotient: " + quotient);
+}
+
+// ii. Array Operations
+  
+function arrayOperations() {
+  // Take 5 numbers from the user
+    let numbers = [];
+    for (let i = 0; i < 5; i++) {
+        let num = parseFloat(prompt("Enter number " + (i + 1) + ":"));
+        numbers.push(num);
+    }
+
+    console.log("Original Array:", numbers);
+
+    // 1. Find largest and smallest number manually
+    let largest = numbers[0];
+    let smallest = numbers[0];
+
+    for (let i = 1; i < numbers.length; i++) {
+        if (numbers[i] > largest) {
+            largest = numbers[i];
+        }
+        if (numbers[i] < smallest) {
+            smallest = numbers[i];
+        }
+    }
+
+    console.log("Largest Number:", largest);
+    console.log("Smallest Number:", smallest);
+
+    // 2. Sort array in ascending order (Bubble Sort)
+    let ascending = [...numbers];
+    for (let i = 0; i < ascending.length - 1; i++) {
+        for (let j = 0; j < ascending.length - 1 - i; j++) {
+            if (ascending[j] > ascending[j + 1]) {
+                let temp = ascending[j];
+                ascending[j] = ascending[j + 1];
+                ascending[j + 1] = temp;
+            }
+        }
+    }
+    console.log("Ascending Order:", ascending);
+
+    // 3. Sort array in descending order (Bubble Sort)
+    let descending = [...numbers];
+    for (let i = 0; i < descending.length - 1; i++) {
+        for (let j = 0; j < descending.length - 1 - i; j++) {
+            if (descending[j] < descending[j + 1]) {
+                let temp = descending[j];
+                descending[j] = descending[j + 1];
+                descending[j + 1] = temp;
+            }
+        }
+    }
+    console.log("Descending Order:", descending);
+
+
+    document.getElementById('arrayResult').textContent =
+    `original Array: ${numbers}\nLargest Number: ${largest}\nSmallest Number: ${smallest}\nAscending Order: ${ascending}\nDescending Order: ${descending} `;
+
+    document.getElementById('arrayResult').style.display = 'block';
+    document.getElementById('arrayCode').style.display = 'block';
+     
+  }
+
+
+// iii. Form Validation
+  document.getElementById('validateForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    let errorDiv = document.getElementById('error');
+    errorDiv.textContent = '';
+
+    const name = document.getElementById('name').value.trim();
+    if (!name) {
+      errorDiv.textContent = 'Name must not be empty.';
+      return;
+    }
+
+    const email = document.getElementById('email').value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      errorDiv.textContent = 'Invalid email format.';
+      return;
+    }
+
+    const age = parseInt(document.getElementById('age').value, 10);
+    if (isNaN(age) || age < 18 || age > 100) {
+      errorDiv.textContent = 'Age must be a number between 18 and 100.';
+      return;
+    }
+
+    alert('Validation successful!');
+    document.getElementById('formValidationCode').style.display="block"
+    console.log("Name: ",name);
+    console.log("Email: ",email);
+    console.log("Age: ",age);
+    this.reset();
+  });
+
+// iv. Student Object
+function studentOperations() {
+  let student = {
+    name: "Harshhit Gupta",
+    age: 19,
+    grades: [93, 97, 95]
+  };
+
+  // Add class property
+  student.class = "12th Grade";
+
+  // Update grades
+  student.grades = [95, 98, 100];
+
+  document.getElementById('studentResult').textContent = JSON.stringify(student, null, 2);
+  document.getElementById('studentResult').style.display='block';
+  document.getElementById('studentCode').style.display='block';
+  console.log(JSON.stringify(student, null, 2));
+}
+
+// v. Array Results
+function arrayProcessingOperations() {
+  const arr = [1, 2, 3, 4, 5, 6];
+  const filtered = arr.filter(n => n % 2 === 0); // remove odd
+  const doubled = filtered.map(n => n * 2);
+  const sum = doubled.reduce((acc, val) => acc + val, 0);
+
+
+
+  document.getElementById('showArrayResult').textContent =
+    `Original array: [${arr}]\n` +
+    `Filtered (even)-removing all odds: [${filtered}]\n` +
+    `Doubled-multiplying remaining by 2: [${doubled}]\n` +
+    `Sum of doubled: ${sum}`;
+
+  document.getElementById('showArrayResult').style.display="block"
+  document.getElementById('showArrayCode').style.display="block"
+
+  console.log("Original array: ", arr);
+  console.log("filtered(even)-removing all odds: ", filtered);
+  console.log("Doubled-multiplying remaining by 2: ", doubled);
+  console.log("Sum of doubled: ", sum);
+
+}
+</script>
+
+</body>
+</html>
